@@ -11,6 +11,7 @@ import { EASE, FadeIn } from './motion';
 import { Art, BackButton, fmt, glass, Stat } from './chrome';
 import { RewardLine, WinCard } from './WinCard';
 import { play } from '../sound';
+import { goodMoment } from '../reviewPrompt';
 
 const ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 const ERASERS = 3;
@@ -124,6 +125,7 @@ export default function CrosswordScreen({ level, onBack, onNext, onMap, daily, o
       const got = checkAwards();
       say(got.length ? `Award: ${got.map((a) => a.title).join(', ')} +${got.reduce((n, a) => n + a.reward, 0)}` : `+${gain} letter points`);
       if (got.length) setNewAwards((n) => [...n, ...got]);
+    if (st === 3) goodMoment(2500);
       play('word');
     }
     if (touched.some((e) => fullEntry(e, next) && !solvedEntry(e, next))) play('wrong');
