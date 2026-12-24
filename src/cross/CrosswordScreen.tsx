@@ -125,7 +125,6 @@ export default function CrosswordScreen({ level, onBack, onNext, onMap, daily, o
       const got = checkAwards();
       say(got.length ? `Award: ${got.map((a) => a.title).join(', ')} +${got.reduce((n, a) => n + a.reward, 0)}` : `+${gain} letter points`);
       if (got.length) setNewAwards((n) => [...n, ...got]);
-    if (st === 3) goodMoment(2500);
       play('word');
     }
     if (touched.some((e) => fullEntry(e, next) && !solvedEntry(e, next))) play('wrong');
@@ -245,6 +244,9 @@ export default function CrosswordScreen({ level, onBack, onNext, onMap, daily, o
     const got = checkAwards();
     if (got.length) setNewAwards((n) => [...n, ...got]);
   };
+
+  /** The rating sheet comes after the celebration, never on top of it. */
+  const leaveWin = (go: () => void) => { void goodMoment(900); go(); };
 
   // Hardware keyboards (web, tablets with keyboards) type straight into the grid.
   const keys = useRef({ type, backspace });
@@ -424,7 +426,7 @@ export default function CrosswordScreen({ level, onBack, onNext, onMap, daily, o
 
       {won && (
         <WinCard level={level} daily={daily} stars={stars} lines={lines} awards={newAwards}
-          onNext={onNext} onReplay={onReplay} onHome={onBack} onMap={onMap} />
+          onNext={() => leaveWin(onNext)} onReplay={onReplay} onHome={() => leaveWin(onBack)} onMap={() => leaveWin(onMap)} />
       )}
       <Toast text={toast} />
     </View>

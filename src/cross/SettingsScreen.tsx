@@ -7,6 +7,8 @@ import { themeById } from './themes';
 import { F } from '../ui';
 import { FadeIn } from './motion';
 import { ScreenHeader, SectionLabel, Toggle } from './chrome';
+import { openStorePage } from '../reviewPrompt';
+import { AppLogo, openApp, useMoreApps, type OurApp } from './moreApps';
 
 export const PRIVACY_URL = 'https://rvastudio.in/wordcross/privacy';
 export const SUPPORT_EMAIL = 'work@rvastudio.in';
@@ -18,6 +20,7 @@ export default function SettingsScreen({ onBack, onTutorial, onThemes }: { onBac
   const g = useGame();
   const [confirm, setConfirm] = useState(false);
   const [done, setDone] = useState(false);
+  const moreApps = useMoreApps();
   const version = Constants.expoConfig?.version ?? '';
 
   return (
@@ -60,7 +63,7 @@ export default function SettingsScreen({ onBack, onTutorial, onThemes }: { onBac
           <SectionLabel>Help & feedback</SectionLabel>
           <View style={s.card}>
             <Row icon="help-circle" tint="#3B82F6" label="How to play" onPress={onTutorial} />
-            <Row icon="star" tint="#FBBF24" label="Rate WordCross" onPress={() => Linking.openURL(STORE_URL)} external />
+            <Row icon="star" tint="#FBBF24" label="Rate WordCross" onPress={openStorePage} external />
             <Row icon="share-variant" tint="#22C55E" label="Share with a friend"
               onPress={() => Share.share({ message: `I'm hooked on WordCross, a calm daily crossword. ${STORE_URL}` }).catch(() => {})} />
             <Row icon="email" tint="#14B8A6" label="Contact support" onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=WordCross ${version}`)} external />
@@ -75,6 +78,15 @@ export default function SettingsScreen({ onBack, onTutorial, onThemes }: { onBac
               onPress={() => { setDone(false); setConfirm(true); }} last />
           </View>
         </FadeIn>
+
+        {moreApps.length > 0 && (
+          <FadeIn delay={240} y={14} style={s.block}>
+            <SectionLabel>More apps by RVA Studio</SectionLabel>
+            <View style={s.card}>
+              {moreApps.map((a, i) => <AppRow key={a.id} app={a} last={i === moreApps.length - 1} />)}
+            </View>
+          </FadeIn>
+        )}
 
         <View style={s.about}>
           <Image source={require('../../assets/icon.png')} style={s.appIcon} />
@@ -128,6 +140,22 @@ function Row({ icon, tint, label, detail, children, onPress, last, external, dan
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label}
       style={({ pressed }) => [s.row, pressed && { backgroundColor: '#F1F3F8' }]}>{body}</Pressable>
+  );
+}
+
+function AppRow({ app, last }: { app: OurApp; last: boolean }) {
+  return (
+    <Pressable onPress={() => openApp(app)} accessibilityRole="link" accessibilityLabel={`${app.name}. ${app.line}`}
+      style={({ pressed }) => [s.row, pressed && { backgroundColor: '#F1F3F8' }]}>
+      <AppLogo app={app} />
+      <View style={[s.rowMain, !last && s.divider]}>
+        <View style={{ flex: 1 }}>
+          <Text style={[s.label, { flex: 0 }]} numberOfLines={1}>{app.name}</Text>
+          {!!app.line && <Text style={[s.hint, { lineHeight: 18 }]} numberOfLines={2}>{app.line}</Text>}
+        </View>
+        <Icon name="open-in-new" size={17} color="#B4BBCB" />
+      </View>
+    </Pressable>
   );
 }
 
