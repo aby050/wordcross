@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient as LG, Path, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { ThemeId } from './store';
 import { Ambient } from './motion';
+import { PlacePhoto } from './PlacePhoto';
 
 // Hand-built vector scenes, one per theme. Drawn on a 400×800 canvas and cropped to fill.
 // A seeded scatter keeps stars/petals/bubbles identical between renders.
@@ -177,13 +178,14 @@ function Wood() {
   );
 }
 
-const SCENES: Record<ThemeId, () => ReactElement> = {
+const SCENES: Partial<Record<ThemeId, () => ReactElement>> = {
   classic: Lake, blossom: Blossom, forest: Nature, ocean: Ocean, night: Night, paper: Wood, autumn: Autumn,
 };
 
-export const Scenery = memo(function Scenery({ theme, particles = 18 }: { theme: ThemeId; particles?: number }) {
-  const Scene = SCENES[theme] ?? Lake;
+export const Scenery = memo(function Scenery({ theme, particles = 18, level = 1 }: { theme: ThemeId; particles?: number; level?: number }) {
   const [box, setBox] = useState({ w: 0, h: 0 });
+  if (theme === 'journey') return <PlacePhoto level={level} />;
+  const Scene = SCENES[theme] ?? Lake;
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]}
       onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>

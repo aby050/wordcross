@@ -32,13 +32,15 @@ function init() {
   setAudioModeAsync({ playsInSilentMode: false }).catch(() => {});
 }
 
-export function play(name: Sfx) {
+/** `rate` bends the pitch: letters climb as a word fills up. */
+export function play(name: Sfx, rate = 1) {
   if (haptics && Platform.OS !== 'web') HAPTIC[name]?.().catch(() => {});
   if (muted) return;
   try {
     init();
     const p = (players[name] ??= createAudioPlayer(SOURCES[name]));
     p.volume = 0.8;
+    if (name === 'place') { p.shouldCorrectPitch = false; p.setPlaybackRate(rate); }
     p.seekTo(0);
     p.play();
   } catch {

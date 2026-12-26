@@ -1,5 +1,5 @@
-import { ReactNode, useEffect, useRef } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, StyleSheet, View, ViewStyle } from 'react-native';
+import { ReactNode, Ref, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform, Pressable, PressableProps, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ThemeId } from './store';
 
@@ -8,6 +8,7 @@ export const EASE = Easing.bezier(0.22, 1, 0.36, 1); // "easeOutQuint"-like
 const native = Platform.OS !== 'web';
 
 let reduceMotion = false;
+export const calm = () => reduceMotion;
 AccessibilityInfo.isReduceMotionEnabled?.().then((v) => { reduceMotion = v; }).catch(() => {});
 
 /** Fades and slides children in after `delay` ms. */
@@ -120,7 +121,7 @@ export function Rays({ size = 220, color = 'rgba(255,196,40,0.13)' }: { size?: n
 // ---------- Ambient particles per theme ----------
 
 type Kind = 'petal' | 'leaf' | 'bubble' | 'firefly' | 'star' | 'mote' | 'sparkle';
-const AMBIENT: Record<ThemeId, { kind: Kind; colors: string[]; dir: 1 | -1 }> = {
+const AMBIENT: Partial<Record<ThemeId, { kind: Kind; colors: string[]; dir: 1 | -1 }>> & { classic: { kind: Kind; colors: string[]; dir: 1 | -1 } } = {
   classic: { kind: 'sparkle', colors: ['#FFE7B0', '#FFFFFF', '#FFD39A'], dir: -1 },
   forest: { kind: 'firefly', colors: ['#EFFF9A', '#D9FF7A'], dir: -1 },
   blossom: { kind: 'petal', colors: ['#FF9CBC', '#FFB7CE', '#FFD1E0'], dir: 1 },
@@ -179,7 +180,66 @@ export function Ambient({ theme, count = 18, width, height }: { theme: ThemeId; 
   );
 }
 
-/** Wraps a whole screen: fades and lifts it in on mount. */
-export function ScreenIn({ children }: { children: ReactNode }) {
-  return <FadeIn y={6} duration={220} style={{ flex: 1 }}>{children}</FadeIn>;
+// ---------- Moving between screens ----------
+
+type StageItem = { id: string; depth: number; node: ReactNode };
+
+/** Shows one screen (or backdrop) at a time and blends from the old one to the new one.
+ *  Going deeper moves left, going back moves right. A `backdrop` only fades, over the one it replaces. */
+export function Stage({ id, depth = 0, backdrop, children }: { id: string; depth?: number; backdrop?: boolean; children: ReactNode }) {
+  const live = useRef<StageItem>({ id, depth, node: children });
+  const old = useRef<StageItem | null>(null);
+  const way = useRef<1 | -1>(1);
+  const [, redraw] = useState(0);
+  if (live.current.id !== id) {
+    way.current = depth >= live.current.depth ? 1 : -1;
+    old.current = live.current;
+  }
+  live.current = { id, depth, node: children };
+  const out = old.current;
+  return (
+    <View style={{ flex: 1 }}>
+      {out && (
+        <Layer key={out.id} leaving backdrop={backdrop} way={way.current} onGone={() => { if (old.current?.id === out.id) { old.current = null; redraw((n) => n + 1); } }}>{out.node}</Layer>
+      )}
+      <Layer key={id} backdrop={backdrop} way={way.current}>{children}</Layer>
+    </View>
+  );
+}
+
+function Layer({ leaving, backdrop, way, onGone, children }: { leaving?: boolean; backdrop?: boolean; way: 1 | -1; onGone?: () => void; children: ReactNode }) {
+  const a = useRef(new Animated.Value(0)).current; // 0 waiting, 1 on screen, 2 gone
+  useEffect(() => {
+    const duration = reduceMotion ? 120 : backdrop ? 520 : leaving ? 220 : 420;
+    const run = Animated.timing(a, { toValue: leaving ? 2 : 1, duration, easing: backdrop ? Easing.inOut(Easing.quad) : EASE, useNativeDriver: native });
+    run.start(({ finished }) => { if (finished && leaving) onGone?.(); });
+    return () => run.stop();
+  }, [leaving]);
+  const far = reduceMotion || backdrop ? 0 : 1;
+  return (
+    <Animated.View pointerEvents={leaving || backdrop ? 'none' : 'auto'} style={[StyleSheet.absoluteFill, {
+      // The old backdrop stays solid underneath, so the picture never dips to dark halfway.
+      opacity: a.interpolate({ inputRange: [0, 1, 2], outputRange: [0, 1, backdrop ? 1 : 0] }),
+      transform: [
+        { translateX: a.interpolate({ inputRange: [0, 1, 2], outputRange: [44 * way * far, 0, -30 * way * far] }) },
+        { scale: a.interpolate({ inputRange: [0, 1, 2], outputRange: [far ? 0.975 : 1, 1, far ? 0.985 : 1] }) },
+      ],
+    }]}>{children}</Animated.View>
+  );
+}
+
+const APress = Animated.createAnimatedComponent(Pressable);
+
+/** A button that sinks under the finger and springs back. */
+export function Squish({ style, to = 0.95, onPressIn, onPressOut, ...rest }: Omit<PressableProps, 'style'> & { style?: StyleProp<ViewStyle>; to?: number; ref?: Ref<View> }) {
+  const a = useRef(new Animated.Value(1)).current;
+  const go = (toValue: number, tension: number, friction: number) => Animated.spring(a, { toValue: reduceMotion ? 1 : toValue, tension, friction, useNativeDriver: native }).start();
+  return <APress {...rest} onPressIn={(e) => { go(to, 400, 22); onPressIn?.(e); }} onPressOut={(e) => { go(1, 220, 9); onPressOut?.(e); }} style={[style, { transform: [{ scale: a }] }]} />;
+}
+
+/** Grows from the left to `to` (0 to 1) of its parent. */
+export function Grow({ to, delay = 0, style }: { to: number; delay?: number; style?: StyleProp<ViewStyle> }) {
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => { Animated.timing(a, { toValue: to, duration: reduceMotion ? 0 : 420, delay: reduceMotion ? 0 : delay, easing: EASE, useNativeDriver: false }).start(); }, [to]);
+  return <Animated.View style={[style, { width: a.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }]} />;
 }

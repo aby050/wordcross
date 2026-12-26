@@ -4,7 +4,7 @@ import { VALUES } from '../scrabble';
 
 const KEY = 'wordcross.game.v1';
 
-export type ThemeId = 'classic' | 'blossom' | 'forest' | 'ocean' | 'night' | 'paper' | 'autumn';
+export type ThemeId = 'classic' | 'blossom' | 'forest' | 'ocean' | 'night' | 'paper' | 'autumn' | 'journey';
 
 export type GameState = {
   level: number; // next level to play
@@ -28,6 +28,7 @@ export type GameState = {
   bestStreak: number; // longest run of consecutive play days
   dailyDone: string[]; // days the Daily Challenge was finished
   stars: Record<number, number>; // best stars (1-3) per crossword level
+  journeyOn: boolean; // moved to the photo journey look (once, on the first run of 1.1)
   chests: number[]; // milestone chests opened (chest k = levels 1..10k done)
 };
 
@@ -35,15 +36,20 @@ export type GameState = {
 export type BookWord = { clue: string; n: number; miss: number; last: string };
 
 const DEFAULT: GameState = {
-  level: 1, coins: 250, solved: 0, playSeconds: 0, typed: 0, correct: 0, theme: 'classic', days: [], muted: false, input: 'letters',
-  haptics: true, seenTutorial: false, bonusDay: '', book: {}, ink: 0, awards: [], noHint: 0, themeWins: 0, bestStreak: 0, dailyDone: [], stars: {}, chests: [],
+  level: 1, coins: 250, solved: 0, playSeconds: 0, typed: 0, correct: 0, theme: 'journey', days: [], muted: false, input: 'letters',
+  haptics: true, seenTutorial: false, bonusDay: '', book: {}, ink: 0, awards: [], noHint: 0, themeWins: 0, bestStreak: 0, dailyDone: [], stars: {}, chests: [], journeyOn: true,
 };
 
 let state: GameState = DEFAULT;
 const listeners = new Set<(s: GameState) => void>();
 
 export const ready = AsyncStorage.getItem(KEY)
-  .then((raw) => { if (raw) state = { ...DEFAULT, ...JSON.parse(raw) }; })
+  .then((raw) => { 
+    if (!raw) return;
+    state = { ...DEFAULT, journeyOn: false, ...JSON.parse(raw) };
+    // Players from before the journey see it once; they can go back to their old theme in Themes.
+    if (!state.journeyOn) state = { ...state, theme: 'journey', journeyOn: true };
+  })
   .catch(() => {})
   .finally(() => listeners.forEach((l) => l(state)));
 
@@ -97,6 +103,8 @@ export const LEVEL_REWARD = 50;
 export const NO_HINT_BONUS = 25; // extra for finishing a level without hints
 export const DAILY_BONUS = 100;
 export const THEME_BONUS = 30; // for guessing a level's hidden theme
+export const SECRET_BONUS = 40; // for calling the secret word before the grid is done
+export const DASH_BONUS = 60; // for beating the clock
 export const INK_HINT = 12; // letter points one hint costs
 
 

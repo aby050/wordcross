@@ -1,8 +1,9 @@
 // Shared screen chrome so every screen looks like part of one app.
+import { S, sc } from '../scale';
 import { ReactNode, useEffect, useRef } from 'react';
 import { Animated, Image, ImageStyle, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import Icon from '@expo/vector-icons/MaterialCommunityIcons';
+import Icon from '../Icon';
 import { F } from '../ui';
 import { EASE } from './motion';
 
@@ -25,11 +26,11 @@ const ART = {
 export type ArtName = keyof typeof ART;
 
 export function Art({ name, size, style }: { name: ArtName; size: number; style?: ImageStyle }) {
-  return <Image source={ART[name]} style={[{ width: size, height: size }, style]} resizeMode="contain" />;
+  return <Image source={ART[name]} style={[{ width: sc(size), height: sc(size) }, style]} resizeMode="contain" />;
 }
 
 /** Deep brand backdrop behind the secondary screens; BG[0] also tints the status-bar strip. */
-export const BG = ['#2C38B0', '#1B2070', '#10133F'] as const;
+export const BG = ['#0E9B86', '#0A7F70', '#075E55'] as const;
 export function ScreenBg() {
   return <LinearGradient colors={[...BG]} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} />;
 }
@@ -41,7 +42,7 @@ export const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','
 export function IconButton({ icon, onPress, label, size = 40 }: { icon: any; onPress: () => void; label: string; size?: number }) {
   return (
     <Pressable onPress={onPress} hitSlop={8} accessibilityRole="button" accessibilityLabel={label}
-      style={({ pressed }) => [s.glass, { width: size, height: size, borderRadius: size / 2 }, pressed && s.pressed]}>
+      style={({ pressed }) => [s.glass, { width: sc(size), height: sc(size), borderRadius: sc(size / 2) }, pressed && s.pressed]}>
       <Icon name={icon} size={size * 0.55} color="#fff" />
     </Pressable>
   );
@@ -85,16 +86,16 @@ export function Toggle({ value, onChange, label }: { value: boolean; onChange: (
   }, [value]);
   return (
     <Pressable onPress={() => onChange(!value)} hitSlop={8} accessibilityRole="switch" accessibilityLabel={label} accessibilityState={{ checked: value }}>
-      <Animated.View style={[s.track, { backgroundColor: a.interpolate({ inputRange: [0, 1], outputRange: ['#DCE1EA', '#34C759'] }) }]}>
+      <Animated.View style={[s.track, { backgroundColor: a.interpolate({ inputRange: [0, 1], outputRange: ['#D6E4E0', '#34C759'] }) }]}>
         <Animated.View style={[s.knob, { transform: [{ translateX: a.interpolate({ inputRange: [0, 1], outputRange: [2, 22] }) }] }]} />
       </Animated.View>
     </Pressable>
   );
 }
 
-export const glass: ViewStyle = { backgroundColor: 'rgba(10,12,48,0.38)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)' };
+export const glass: ViewStyle = { backgroundColor: 'rgba(6,38,36,0.38)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)' };
 
-const s = StyleSheet.create({
+const s = S.create({
   glass: { ...glass, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.75, transform: [{ scale: 0.95 }] },
   stat: { flexDirection: 'row', gap: 6, height: 38, borderRadius: 19, paddingLeft: 8, paddingRight: 13 },

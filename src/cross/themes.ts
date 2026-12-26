@@ -7,6 +7,7 @@ export type Theme = {
   cell: string; cellText: string; number: string;
   word: string; // current word highlight
   selected: string; // current cell
+  solved?: string; // squares of finished words
   wrong: string;
   headerText: string;
   label: string; // name colour on the picker card
@@ -14,6 +15,9 @@ export type Theme = {
 
 // Boards are translucent so each theme's scenery shows through behind the grid.
 export const THEMES: Theme[] = [
+  // The default: the photo of the place you're in, frosted until you solve the words.
+  { id: 'journey', name: 'Journey', bg: ['#0E9B86', '#075E55'], board: 'rgba(5,34,32,0.42)', cell: '#FFFFFF', cellText: '#10302D', number: '#6B8582',
+    word: '#D2F3EA', selected: '#FFC93C', solved: '#FFF1C9', wrong: '#E0371F', headerText: '#FFFFFF', label: '#0B7A6B' },
   { id: 'classic', name: 'Classic', bg: ['#3B2F7A', '#5E4A8A'], board: 'rgba(18,14,44,0.72)', cell: '#FFFFFF', cellText: '#1A1640', number: '#6B7280',
     word: '#DCE3FF', selected: '#F7D23E', wrong: '#E5484D', headerText: '#FFFFFF', label: '#3B2F7A' },
   { id: 'forest', name: 'Nature', bg: ['#4E9E62', '#1F5A36'], board: 'rgba(10,40,22,0.7)', cell: '#F1F8EC', cellText: '#163A25', number: '#5E7D69',

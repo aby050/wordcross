@@ -1,6 +1,7 @@
+import { S, sc } from '../scale';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Icon from '@expo/vector-icons/MaterialCommunityIcons';
+import Icon from '../Icon';
 import { dayKey, streak, useGame } from './store';
 import { CountUp, F } from '../ui';
 import { Art, ArtName, ScreenHeader } from './chrome';
@@ -57,12 +58,12 @@ export default function StatsScreen({ onBack }: { onBack: () => void }) {
           </View>
 
           <View style={s.calHead}>
-            <Pressable onPress={() => shift(-1)} hitSlop={10}><Icon name="chevron-left" size={24} color="#6B7280" /></Pressable>
+            <Pressable onPress={() => shift(-1)} hitSlop={10}><Icon name="chevron-left" size={24} color="#587370" /></Pressable>
             <View style={{ alignItems: 'center' }}>
               <Text style={s.calTitle}>Daily Progress</Text>
               <Text style={s.calMonth}>{month.toLocaleString('en', { month: 'long', year: 'numeric' })}</Text>
             </View>
-            <Pressable onPress={() => shift(1)} hitSlop={10}><Icon name="chevron-right" size={24} color="#6B7280" /></Pressable>
+            <Pressable onPress={() => shift(1)} hitSlop={10}><Icon name="chevron-right" size={24} color="#587370" /></Pressable>
           </View>
 
           <View style={s.week}>{WEEK.map((w) => <Text key={w} style={s.weekDay}>{w}</Text>)}</View>
@@ -136,7 +137,7 @@ function Tile({ i, bg, fg, icon, value, num, suffix = '', label }: {
   );
 }
 
-const s = StyleSheet.create({
+const s = S.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 10 },
   title: { fontFamily: F.heavy, fontSize: 22, color: '#fff' },
   wrap: { alignItems: 'center', paddingHorizontal: 16, paddingBottom: 40, gap: 16 },
@@ -146,41 +147,41 @@ const s = StyleSheet.create({
   tileValue: { fontFamily: F.heavy, fontSize: 26, lineHeight: 36, marginTop: 2 },
   tileLabel: { fontFamily: F.bold, fontSize: 11 },
   calHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 18, paddingHorizontal: 6 },
-  calTitle: { fontFamily: F.heavy, fontSize: 18, color: '#1F2640' },
-  calMonth: { fontFamily: F.regular, fontSize: 14, color: '#6B7280' },
+  calTitle: { fontFamily: F.heavy, fontSize: 18, color: '#10302D' },
+  calMonth: { fontFamily: F.regular, fontSize: 14, color: '#587370' },
   week: { flexDirection: 'row', marginTop: 10 },
-  weekDay: { flex: 1, textAlign: 'center', fontFamily: F.bold, fontSize: 12, color: '#6B7280' },
+  weekDay: { flex: 1, textAlign: 'center', fontFamily: F.bold, fontSize: 12, color: '#587370' },
   days: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 4 },
   day: { width: `${100 / 7}%`, alignItems: 'center', paddingVertical: 4 },
   dot: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   dotDone: { backgroundColor: '#22C55E' },
-  dotToday: { backgroundColor: '#2563EB' },
-  dayText: { fontFamily: F.bold, fontSize: 13, color: '#3A4257' },
-  streak: { fontFamily: F.bold, fontSize: 14, color: '#3A4257' },
+  dotToday: { backgroundColor: '#0B8A78' },
+  dayText: { fontFamily: F.bold, fontSize: 13, color: '#28474A' },
+  streak: { fontFamily: F.bold, fontSize: 14, color: '#28474A' },
   rankCard: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#fff', borderRadius: 22, padding: 16, width: '100%', maxWidth: 440 },
   rankBadge: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
-  rankLabel: { fontFamily: F.heavy, fontSize: 11, letterSpacing: 1.2, color: '#8A92A6' },
-  rankName: { fontFamily: F.black, fontSize: 26, color: '#1F2640', lineHeight: 36 },
-  rankSub: { fontFamily: F.regular, fontSize: 12.5, color: '#6B7280', marginTop: 3 },
+  rankLabel: { fontFamily: F.heavy, fontSize: 11, letterSpacing: 1.2, color: '#738C89' },
+  rankName: { fontFamily: F.black, fontSize: 26, color: '#10302D', lineHeight: 36 },
+  rankSub: { fontFamily: F.regular, fontSize: 12.5, color: '#587370', marginTop: 3 },
   rankHint: { fontFamily: F.regular, fontSize: 12, color: '#DDE3FF', marginTop: 0 },
   bar: { height: 7, borderRadius: 4, backgroundColor: '#E8ECF5', overflow: 'hidden', marginTop: 4 },
   barFill: { height: 7, borderRadius: 4 },
   bests: { flexDirection: 'row', gap: 10, width: '100%', maxWidth: 440 },
   best: { flex: 1, backgroundColor: '#fff', borderRadius: 16, alignItems: 'center', paddingVertical: 10 },
-  bestValue: { fontFamily: F.heavy, fontSize: 20, color: '#1F2640', lineHeight: 28 },
-  bestLabel: { fontFamily: F.bold, fontSize: 11, color: '#6B7280' },
+  bestValue: { fontFamily: F.heavy, fontSize: 20, color: '#10302D', lineHeight: 28 },
+  bestLabel: { fontFamily: F.bold, fontSize: 11, color: '#587370' },
   section: { flex: 1, fontFamily: F.black, fontSize: 20, color: '#fff' },
   awardGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, width: '100%', maxWidth: 440 },
   award: { width: '48%', flexGrow: 1, backgroundColor: '#fff', borderRadius: 18, padding: 12, borderWidth: 2, borderColor: 'transparent', gap: 2 },
-  awardLocked: { backgroundColor: 'rgba(10,12,48,0.38)', borderColor: 'rgba(255,255,255,0.14)', borderWidth: 1 },
+  awardLocked: { backgroundColor: 'rgba(6,38,36,0.38)', borderColor: 'rgba(255,255,255,0.14)', borderWidth: 1 },
   earned: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3 },
   streakRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 8 },
   sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 8, width: '100%', maxWidth: 440 },
   count: { fontFamily: F.heavy, fontSize: 14, color: '#FFD966', backgroundColor: 'rgba(255,201,51,0.16)', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2 },
   awardIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  awardTitle: { fontFamily: F.heavy, fontSize: 15, color: '#1F2640' },
-  awardDesc: { fontFamily: F.regular, fontSize: 12, color: '#6B7280', minHeight: 30 },
-  awardState: { fontFamily: F.bold, fontSize: 11.5, color: '#6B7280', marginTop: 3 },
+  awardTitle: { fontFamily: F.heavy, fontSize: 15, color: '#10302D' },
+  awardDesc: { fontFamily: F.regular, fontSize: 12, color: '#587370', minHeight: 30 },
+  awardState: { fontFamily: F.bold, fontSize: 11.5, color: '#587370', marginTop: 3 },
   banner: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 22, padding: 18, width: '100%', maxWidth: 440 },
   bannerText: { fontFamily: F.heavy, fontSize: 18, color: '#fff', lineHeight: 25 },
 });

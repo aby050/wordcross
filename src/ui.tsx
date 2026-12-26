@@ -1,27 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, useWindowDimensions, View, ViewStyle } from 'react-native';
+import { Squish } from './cross/motion';
 import { LinearGradient } from 'expo-linear-gradient';
 
 export const C = {
-  bg: '#F5F7FB',
-  ink: '#3A4257',
-  blue: '#1E88F5',
-  blueSoft: '#DCEBFB',
-  clue: '#D5E6F8',
+  bg: '#F1F8F6',
+  ink: '#28474A',
+  blue: '#0B8A78',
+  blueSoft: '#D3F0E8',
+  clue: '#D3F0E8',
   green: '#D3ECCB',
   tile: '#FBE8C8',
   tileEdge: '#E3C58F',
-  grey: '#EEF1F6',
+  grey: '#E9F2EF',
   line: '#AEB9C9',
   gold: '#F2B01E',
 };
 
-/** Nunito (Google Fonts, OFL) — loaded in App.tsx. Falls back to the system font until ready. */
+/** Bricolage Grotesque (Google Fonts, OFL), loaded in App.tsx. Falls back to the system font until ready. */
 export const F = {
-  regular: 'Nunito_600SemiBold',
-  bold: 'Nunito_700Bold',
-  heavy: 'Nunito_800ExtraBold',
-  black: 'Nunito_900Black',
+  regular: 'BricolageGrotesque_500Medium',
+  bold: 'BricolageGrotesque_600SemiBold',
+  heavy: 'BricolageGrotesque_700Bold',
+  black: 'BricolageGrotesque_800ExtraBold',
 };
 
 export function Tile({ letter, value, size, selected, faded, onPress, style }: {
@@ -70,7 +71,7 @@ export function ScoreBar({ you, opp, turn }: { you: number; opp: number; turn: '
       </View>
       <Text style={s.vs}>vs</Text>
       <View style={[s.pill, turn === 'opp' && { backgroundColor: '#8A94A8' }]}>
-        <CountUp value={opp} style={[s.score, { color: turn === 'opp' ? '#fff' : '#A4ACBC' }]} />
+        <CountUp value={opp} style={[s.score, { color: turn === 'opp' ? '#fff' : '#9BB1AD' }]} />
       </View>
       <Text style={s.name}>Bot</Text>
     </View>
@@ -95,7 +96,7 @@ export function Glow({ size, radius = 6 }: { size: number; radius?: number }) {
   );
 }
 
-const CONFETTI = ['#F2B01E', '#1E88F5', '#EC8F80', '#6FBF83', '#8E9BD1', '#F4B183'];
+const CONFETTI = ['#F2B01E', '#0B8A78', '#EC8F80', '#6FBF83', '#8E9BD1', '#F4B183'];
 
 /** Falling confetti for a win. Renders over everything and ignores touches. */
 export function Confetti({ count = 60 }: { count?: number }) {
@@ -145,11 +146,10 @@ export function RoundButton({ label, icon, onPress, badge, disabled }: {
 
 export function MainButton({ label, onPress, disabled }: { label: string; onPress: () => void; disabled?: boolean }) {
   return (
-    <Pressable onPress={onPress} disabled={disabled}
+    <Squish onPress={onPress} disabled={disabled}
       style={[s.main, disabled && { backgroundColor: '#E3E8F0', shadowOpacity: 0, borderBottomColor: '#D3D9E3' }]}>
-      {!disabled && <LinearGradient colors={['#4AA3FF', '#1E88F5', '#1570D6']} style={[StyleSheet.absoluteFill, { borderRadius: 30 }]} />}
       <Text style={[s.mainText, disabled && { color: '#A9B2C2' }]}>{label}</Text>
-    </Pressable>
+    </Squish>
   );
 }
 
@@ -176,8 +176,8 @@ const s = StyleSheet.create({
   badge: { position: 'absolute', top: -2, right: -2, backgroundColor: C.blue, borderRadius: 11, minWidth: 22, height: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#fff' },
   badgeText: { color: '#fff', fontSize: 12, fontFamily: F.heavy },
   main: {
-    flex: 1, height: 60, borderRadius: 30, backgroundColor: C.blue, alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
-    borderBottomWidth: 4, borderBottomColor: '#0F5DB5',
+    flex: 1, height: 60, borderRadius: 30, backgroundColor: '#E8452A', alignItems: 'center', justifyContent: 'center', overflow: 'hidden',
+    borderBottomWidth: 4, borderBottomColor: '#AE2D16',
     shadowColor: C.blue, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.35, shadowRadius: 8, elevation: 4,
   },
   mainText: { color: '#fff', fontSize: 22, fontFamily: F.heavy },

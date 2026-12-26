@@ -1,4 +1,5 @@
 // Treasure chest art (body and lid are separate layers so the lid can pop) and the full-screen opening sequence.
+import { S, sc } from '../scale';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -191,7 +192,7 @@ export function ChestReveal({ chest, coins, ink, onOpen, onClose }: {
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { opacity: out, zIndex: 50 }]}>
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: scrim }]}>
-        <LinearGradient colors={['rgba(10,12,46,0.97)', 'rgba(30,20,78,0.97)', 'rgba(8,10,40,0.98)']} style={StyleSheet.absoluteFill} />
+        <LinearGradient colors={['rgba(10,12,46,0.97)', 'rgba(30,20,78,0.97)', 'rgba(4,30,28,0.98)']} style={StyleSheet.absoluteFill} />
       </Animated.View>
       <Pressable style={s.center} onPress={tap} disabled={stage !== 'ready'} accessibilityRole="button" accessibilityLabel="Open chest">
         <Animated.Text style={[s.kicker, { opacity: scrim }]}>Milestone reward</Animated.Text>
@@ -287,7 +288,7 @@ function RewardPill({ delay, children, style }: { delay: number; children: React
   );
 }
 
-const s = StyleSheet.create({
+const s = S.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 90 },
   kicker: { fontFamily: F.heavy, fontSize: 13, letterSpacing: 2.4, textTransform: 'uppercase', color: '#FFD966' },
   title: { fontFamily: F.black, fontSize: 34, color: '#fff', marginTop: 2 },

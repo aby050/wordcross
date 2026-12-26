@@ -1,6 +1,7 @@
+import { S, sc } from '../scale';
 import { ReactNode, useState } from 'react';
 import { Image, Linking, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
-import Icon from '@expo/vector-icons/MaterialCommunityIcons';
+import Icon from '../Icon';
 import Constants from 'expo-constants';
 import { resetProgress, updateGame, useGame } from './store';
 import { themeById } from './themes';
@@ -65,7 +66,7 @@ export default function SettingsScreen({ onBack, onTutorial, onThemes }: { onBac
             <Row icon="help-circle" tint="#3B82F6" label="How to play" onPress={onTutorial} />
             <Row icon="star" tint="#FBBF24" label="Rate WordCross" onPress={openStorePage} external />
             <Row icon="share-variant" tint="#22C55E" label="Share with a friend"
-              onPress={() => Share.share({ message: `I'm hooked on WordCross, a calm daily crossword. ${STORE_URL}` }).catch(() => {})} />
+              onPress={() => Share.share({ message: `I'm hooked on WordCross, crosswords that take you around the world. ${STORE_URL}` }).catch(() => {})} />
             <Row icon="email" tint="#14B8A6" label="Contact support" onPress={() => Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=WordCross ${version}`)} external />
             <Row icon="shield-check" tint="#64748B" label="Privacy policy" onPress={() => Linking.openURL(PRIVACY_URL)} external last />
           </View>
@@ -92,7 +93,8 @@ export default function SettingsScreen({ onBack, onTutorial, onThemes }: { onBac
           <Image source={require('../../assets/icon.png')} style={s.appIcon} />
           <Text style={s.appName}>WordCross</Text>
           <Text style={s.meta}>Version {version} · RVA Studio</Text>
-          <Text style={s.credit}>3D icons: Microsoft Fluent Emoji (MIT)</Text>
+          <Text style={s.credit}>3D pictures: Microsoft Fluent Emoji (MIT)</Text>
+          <Text style={s.credit}>Place photos: Unsplash. Each postcard names its photographer.</Text>
         </View>
       </ScrollView>
 
@@ -105,7 +107,7 @@ export default function SettingsScreen({ onBack, onTutorial, onThemes }: { onBac
             <Text style={s.dialogBody}>Your level, coins, stars and statistics will be cleared. Your theme and settings stay. This can't be undone.</Text>
             <View style={s.dialogRow}>
               <Pressable onPress={() => setConfirm(false)} style={({ pressed }) => [s.btn, s.btnGhost, pressed && { opacity: 0.8 }]}>
-                <Text style={[s.btnText, { color: '#1F2640' }]}>Cancel</Text>
+                <Text style={[s.btnText, { color: '#10302D' }]}>Cancel</Text>
               </Pressable>
               <Pressable onPress={() => { resetProgress(); setConfirm(false); setDone(true); }} style={({ pressed }) => [s.btn, s.btnDanger, pressed && { opacity: 0.85 }]}>
                 <Text style={s.btnText}>Reset</Text>
@@ -132,7 +134,7 @@ function Row({ icon, tint, label, detail, children, onPress, last, external, dan
         <Text style={[s.label, danger && { color: '#E5484D' }]} numberOfLines={1}>{label}</Text>
         {detail && <Text style={s.detail}>{detail}</Text>}
         {children}
-        {onPress && <Icon name={external ? 'open-in-new' : 'chevron-right'} size={external ? 17 : 22} color="#B4BBCB" />}
+        {onPress && <Icon name={external ? 'open-in-new' : 'chevron-right'} size={external ? 17 : 22} color="#A7BCB8" />}
       </View>
     </>
   );
@@ -153,7 +155,7 @@ function AppRow({ app, last }: { app: OurApp; last: boolean }) {
           <Text style={[s.label, { flex: 0 }]} numberOfLines={1}>{app.name}</Text>
           {!!app.line && <Text style={[s.hint, { lineHeight: 18 }]} numberOfLines={2}>{app.line}</Text>}
         </View>
-        <Icon name="open-in-new" size={17} color="#B4BBCB" />
+        <Icon name="open-in-new" size={17} color="#A7BCB8" />
       </View>
     </Pressable>
   );
@@ -163,43 +165,43 @@ function Segment({ icon, label, on, onPress }: { icon: any; label: string; on: b
   return (
     <Pressable onPress={onPress} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={label}
       style={[s.segBtn, on && s.segOn]}>
-      <Icon name={icon} size={17} color={on ? '#1F2640' : '#7A8399'} />
-      <Text style={[s.segText, on && { color: '#1F2640' }]}>{label}</Text>
+      <Icon name={icon} size={17} color={on ? '#10302D' : '#6B8582'} />
+      <Text style={[s.segText, on && { color: '#10302D' }]}>{label}</Text>
     </Pressable>
   );
 }
 
-const s = StyleSheet.create({
+const s = S.create({
   wrap: { alignItems: 'center', paddingHorizontal: 16, paddingTop: 4, paddingBottom: 40, gap: 22 },
   block: { width: '100%', maxWidth: 480 },
   card: { backgroundColor: '#fff', borderRadius: 18, overflow: 'hidden',
-    shadowColor: '#06082A', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+    shadowColor: '#06302B', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
   row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 14, minHeight: 56 },
   rowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, alignSelf: 'stretch', marginLeft: 12, paddingRight: 14, paddingVertical: 12 },
-  divider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#DCE1EA' },
+  divider: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#D6E4E0' },
   iconTile: { width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  label: { flex: 1, fontFamily: F.bold, fontSize: 16, color: '#1F2640' },
-  detail: { fontFamily: F.bold, fontSize: 15, color: '#7A8399' },
+  label: { flex: 1, fontFamily: F.bold, fontSize: 16, color: '#10302D' },
+  detail: { fontFamily: F.bold, fontSize: 15, color: '#6B8582' },
   inputBlock: { paddingHorizontal: 14, paddingTop: 14, paddingBottom: 16, gap: 12 },
   inputHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  segment: { flexDirection: 'row', backgroundColor: '#EEF1F6', borderRadius: 12, padding: 3 },
+  segment: { flexDirection: 'row', backgroundColor: '#E9F2EF', borderRadius: 12, padding: 3 },
   segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 9, borderRadius: 10 },
-  segOn: { backgroundColor: '#fff', shadowColor: '#06082A', shadowOpacity: 0.12, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
-  segText: { fontFamily: F.heavy, fontSize: 14, color: '#7A8399' },
-  hint: { fontFamily: F.regular, fontSize: 13.5, lineHeight: 19, color: '#6B7280' },
+  segOn: { backgroundColor: '#fff', shadowColor: '#06302B', shadowOpacity: 0.12, shadowRadius: 4, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
+  segText: { fontFamily: F.heavy, fontSize: 14, color: '#6B8582' },
+  hint: { fontFamily: F.regular, fontSize: 13.5, lineHeight: 19, color: '#587370' },
   about: { alignItems: 'center', gap: 2, marginTop: 4 },
   appIcon: { width: 60, height: 60, borderRadius: 14, marginBottom: 8 },
   appName: { fontFamily: F.black, fontSize: 17, color: '#fff' },
   meta: { fontFamily: F.bold, fontSize: 13, color: 'rgba(255,255,255,0.65)' },
-  credit: { fontFamily: F.regular, fontSize: 11.5, color: 'rgba(255,255,255,0.45)', marginTop: 6 },
-  scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(6,8,30,0.6)', alignItems: 'center', justifyContent: 'center', padding: 24 },
+  credit: { fontFamily: F.regular, fontSize: 11.5, color: 'rgba(255,255,255,0.8)', marginTop: 6 },
+  scrim: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(4,30,28,0.6)', alignItems: 'center', justifyContent: 'center', padding: 24 },
   dialog: { width: '100%', maxWidth: 360, backgroundColor: '#fff', borderRadius: 24, padding: 22, alignItems: 'center' },
   dialogIcon: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#FEE2E2', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  dialogTitle: { fontFamily: F.black, fontSize: 20, color: '#1F2640', textAlign: 'center' },
-  dialogBody: { fontFamily: F.regular, fontSize: 14.5, lineHeight: 21, color: '#5B6478', textAlign: 'center', marginTop: 6 },
+  dialogTitle: { fontFamily: F.black, fontSize: 20, color: '#10302D', textAlign: 'center' },
+  dialogBody: { fontFamily: F.regular, fontSize: 14.5, lineHeight: 21, color: '#4F6B68', textAlign: 'center', marginTop: 6 },
   dialogRow: { flexDirection: 'row', gap: 10, marginTop: 20, alignSelf: 'stretch' },
   btn: { flex: 1, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  btnGhost: { backgroundColor: '#EEF1F6' },
+  btnGhost: { backgroundColor: '#E9F2EF' },
   btnDanger: { backgroundColor: '#E5484D' },
   btnText: { fontFamily: F.heavy, fontSize: 16, color: '#fff' },
 });

@@ -1,6 +1,7 @@
+import { S, sc } from '../scale';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import Icon from '@expo/vector-icons/MaterialCommunityIcons';
+import Icon from '../Icon';
 import { recordRecall, useGame } from './store';
 import { F } from '../ui';
 import { Art, ScreenHeader } from './chrome';
@@ -74,7 +75,7 @@ function Tiles({ word, hidden, size = 24 }: { word: string; hidden?: boolean; si
 
 const Tab = ({ on, label, onPress }: { on: boolean; label: string; onPress: () => void }) => (
   <Pressable onPress={onPress} style={[s.tab, on && s.tabOn]}>
-    <Text style={[s.tabText, on && { color: '#2F3FD6' }]}>{label}</Text>
+    <Text style={[s.tabText, on && { color: '#0B8A78' }]}>{label}</Text>
   </Pressable>
 );
 
@@ -97,7 +98,7 @@ function Quiz({ words }: { words: { word: string; clue: string; miss: number }[]
       <Tiles word={card.word} hidden={!shown} size={Math.min(40, 280 / card.word.length)} />
       <Text style={s.len}>{card.word.length} letters</Text>
       {!shown ? (
-        <Pressable onPress={() => setShown(true)} style={[s.btn, { backgroundColor: '#2563EB' }]}><Text style={s.btnText}>Show answer</Text></Pressable>
+        <Pressable onPress={() => setShown(true)} style={[s.btn, { backgroundColor: '#0B8A78' }]}><Text style={s.btnText}>Show answer</Text></Pressable>
       ) : (
         <View style={{ flexDirection: 'row', gap: 10, alignSelf: 'stretch' }}>
           <Pressable onPress={() => answer(false)} style={[s.btn, { flex: 1, backgroundColor: '#E0564B' }]}><Text style={s.btnText}>Missed it</Text></Pressable>
@@ -108,33 +109,33 @@ function Quiz({ words }: { words: { word: string; clue: string; miss: number }[]
   );
 }
 
-const s = StyleSheet.create({
+const s = S.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 10 },
   title: { fontFamily: F.heavy, fontSize: 22, color: '#fff' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 16, padding: 30 },
   emptyTitle: { fontFamily: F.black, fontSize: 22, color: '#fff', textAlign: 'center' },
   emptyText: { fontFamily: F.bold, fontSize: 15, color: 'rgba(255,255,255,0.75)', textAlign: 'center', lineHeight: 22, maxWidth: 280 },
-  tile: { backgroundColor: '#EEF1FA', alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: '#C9D0E6' },
+  tile: { backgroundColor: '#E6F3EF', alignItems: 'center', justifyContent: 'center', borderBottomWidth: 2, borderBottomColor: '#C9D0E6' },
   tileHidden: { backgroundColor: '#fff', borderWidth: 1.5, borderColor: '#C9D0E6' },
-  tileText: { fontFamily: F.black, color: '#1E2766' },
+  tileText: { fontFamily: F.black, color: '#10302D' },
   tricky: { backgroundColor: '#FEE2E2', borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
   trickyText: { fontFamily: F.heavy, fontSize: 11, color: '#DC2626' },
   tabs: { flexDirection: 'row', gap: 10, justifyContent: 'center', marginBottom: 8 },
-  tab: { paddingHorizontal: 22, paddingVertical: 8, borderRadius: 20, backgroundColor: 'rgba(10,12,48,0.38)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)' },
+  tab: { paddingHorizontal: 22, paddingVertical: 8, borderRadius: 20, backgroundColor: 'rgba(6,38,36,0.38)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)' },
   tabOn: { backgroundColor: '#fff' },
   tabText: { fontFamily: F.heavy, fontSize: 15, color: '#fff' },
   wrap: { alignItems: 'center', paddingHorizontal: 16, paddingBottom: 40, gap: 10 },
   note: { fontFamily: F.bold, color: '#FFE14D', fontSize: 14 },
   sheet: { backgroundColor: '#fff', borderRadius: 22, paddingVertical: 6, paddingHorizontal: 14, width: '100%', maxWidth: 440 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#E3E8F2' },
-  word: { fontFamily: F.heavy, fontSize: 18, color: '#1F2640', letterSpacing: 1 },
-  clue: { fontFamily: F.regular, fontSize: 13, color: '#6B7280' },
-  count: { fontFamily: F.bold, fontSize: 13, color: '#6B7280' },
+  word: { fontFamily: F.heavy, fontSize: 18, color: '#10302D', letterSpacing: 1 },
+  clue: { fontFamily: F.regular, fontSize: 13, color: '#587370' },
+  count: { fontFamily: F.bold, fontSize: 13, color: '#587370' },
   card: { backgroundColor: '#fff', borderRadius: 26, margin: 20, padding: 24, alignItems: 'center', gap: 12, alignSelf: 'center', width: '90%', maxWidth: 420 },
-  cardHead: { fontFamily: F.bold, fontSize: 14, color: '#6B7280' },
-  cardClue: { fontFamily: F.heavy, fontSize: 22, color: '#1F2640', textAlign: 'center' },
-  blanks: { fontFamily: F.heavy, fontSize: 30, color: '#2F3FD6', letterSpacing: 2, marginTop: 6 },
-  len: { fontFamily: F.regular, fontSize: 13, color: '#6B7280' },
+  cardHead: { fontFamily: F.bold, fontSize: 14, color: '#587370' },
+  cardClue: { fontFamily: F.heavy, fontSize: 22, color: '#10302D', textAlign: 'center' },
+  blanks: { fontFamily: F.heavy, fontSize: 30, color: '#0B8A78', letterSpacing: 2, marginTop: 6 },
+  len: { fontFamily: F.regular, fontSize: 13, color: '#587370' },
   btn: { borderRadius: 24, paddingVertical: 13, paddingHorizontal: 24, alignItems: 'center', alignSelf: 'stretch' },
   btnText: { fontFamily: F.heavy, fontSize: 17, color: '#fff' },
 });

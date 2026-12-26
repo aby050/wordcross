@@ -2,7 +2,7 @@
   "expo": {
     "name": "WordCross",
     "slug": "wordcross",
-    "version": "1.0.2",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -21,7 +21,8 @@
       "package": "com.abhay.wordcross",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#2F3FD6"
+        "monochromeImage": "./assets/adaptive-mono.png",
+        "backgroundColor": "#0C8B79"
       },
       "permissions": [
         "android.permission.VIBRATE"
@@ -44,7 +45,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#2F3FD6"
+          "backgroundColor": "#0C8B79"
         }
       ],
       [
@@ -57,6 +58,6 @@
       ],
       "./plugins/withSceneLifecycle"
     ],
-    "description": "Relaxing crossword puzzles: 1000+ levels, beautiful themes and daily streaks."
+    "description": "Crosswords that take you around the world: solve words, clear the photo, collect the postcard."
   }
 }

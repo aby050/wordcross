@@ -6,8 +6,8 @@
 
 **Calm, ad-free crossword puzzles for iOS and Android that work with no internet.**
 
-1000+ levels from easy to hard, beautiful animated themes, letter tiles or a full keyboard —
-and nothing leaves your device.
+Travel the world one crossword at a time: every word you solve clears the photo, every ten levels
+finish a postcard. Nothing leaves your device.
 
 [![CI](https://github.com/aby050/wordcross/actions/workflows/ci.yml/badge.svg)](https://github.com/aby050/wordcross/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -32,8 +32,10 @@ and nothing leaves your device.
 
 ## Features
 
-- **1000+ levels** generated from 2,000+ everyday words and hand-written clues.
-- **Animated themes** — Lake at dusk, Nature, Blossom, Ocean, Night, Autumn and Wood.
+- **A journey through 45 real places.** Each level lifts one piece off a postcard; ten finish it.
+- **Endless levels** generated from 2,100+ everyday words and hand-written clues.
+- **Six kinds of level**: classic, mystery topic, picture clues, secret word, beat the clock and grand puzzle.
+- **Animated themes** — Journey, Classic, Nature, Blossom, Ocean, Night, Autumn and Wood.
 - **Letter tiles or keyboard** — tiles include a few decoys; the keyboard is the classic challenge.
 - **Power-ups** — reveal a letter, erase mistakes, jump to another clue.
 - **Streaks and stats** — daily coins, a progress calendar, accuracy and play time.

@@ -1,19 +1,20 @@
+import { S, sc } from '../scale';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Icon from '@expo/vector-icons/MaterialCommunityIcons';
+import Icon from '../Icon';
 import { F } from '../ui';
 import { FadeIn } from './motion';
 import { DAILY_BONUS, HINT_COST } from './store';
 
 const STEPS = [
-  { icon: 'gesture-tap', color: '#2563EB', title: 'Pick a square',
-    body: 'Tap a square to choose a word. Tap it again to switch between Across and Down. The clue shows below the grid.' },
-  { icon: 'alphabetical-variant', color: '#8B5CF6', title: 'Tap the letters',
-    body: 'Build the word from the letter tiles. Some are decoys! Use Mix to shuffle and Delete to undo. Prefer typing? Switch to the full keyboard in Settings.' },
-  { icon: 'lightbulb-on', color: '#F59E0B', title: 'Stuck? Use power-ups',
-    body: `Solved words pay letter points, and rare letters pay most. Spend 12 points (or ${HINT_COST} coins) on a hint. Many levels share a hidden theme: guess it for bonus coins.` },
-  { icon: 'trophy', color: '#16A34A', title: 'Earn coins every day',
-    body: `Solve levels for coins, with a bonus when you use no hints. Come back daily for ${DAILY_BONUS} free coins and keep your streak going.` },
+  { icon: 'gesture-tap', color: '#0B8A78', title: 'Pick a word',
+    body: 'Tap a square to choose a word. Tap it again to turn between across and down. The clue is under the grid.' },
+  { icon: 'alphabetical-variant', color: '#E8452A', title: 'Tap the letters',
+    body: 'Build the word from the yellow tiles. A few of them don\'t belong! You can switch to a full keyboard at any time.' },
+  { icon: 'image-filter-hdr', color: '#0E7FB8', title: 'Clear the photo',
+    body: 'Every word melts the frost a little. Ten levels finish a postcard from a real place, and a new trip begins.' },
+  { icon: 'lightbulb-on', color: '#B87400', title: 'Stuck? Take a hint',
+    body: `Solved words earn letter points. Spend 12 of them, or ${HINT_COST} coins, on a hint. You get ${DAILY_BONUS} free coins every day you come back.` },
 ];
 
 /** First-launch walkthrough, also reachable from Settings. */
@@ -41,16 +42,16 @@ export default function Tutorial({ onDone }: { onDone: () => void }) {
   );
 }
 
-const s = StyleSheet.create({
-  overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(10,14,40,0.6)', alignItems: 'center', justifyContent: 'center', padding: 20 },
+const s = S.create({
+  overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(4,30,28,0.6)', alignItems: 'center', justifyContent: 'center', padding: 20 },
   card: { backgroundColor: '#fff', borderRadius: 28, padding: 24, alignItems: 'center', gap: 16, width: '100%', maxWidth: 360 },
   badge: { width: 80, height: 80, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
-  title: { fontFamily: F.heavy, fontSize: 24, color: '#1F2640', textAlign: 'center' },
-  body: { fontFamily: F.regular, fontSize: 16, color: '#3A4257', textAlign: 'center', lineHeight: 22, minHeight: 88 },
+  title: { fontFamily: F.heavy, fontSize: 24, color: '#10302D', textAlign: 'center' },
+  body: { fontFamily: F.regular, fontSize: 16, color: '#28474A', textAlign: 'center', lineHeight: 22, minHeight: 88 },
   dots: { flexDirection: 'row', gap: 6 },
-  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#DDE3F0' },
-  dotOn: { width: 22, backgroundColor: '#2563EB' },
-  btn: { backgroundColor: '#2563EB', borderRadius: 24, paddingVertical: 13, alignSelf: 'stretch', alignItems: 'center', borderBottomWidth: 4, borderBottomColor: '#1B4DB8' },
+  dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#D3E4DF' },
+  dotOn: { width: 22, backgroundColor: '#0B8A78' },
+  btn: { backgroundColor: '#0B8A78', borderRadius: 24, paddingVertical: 13, alignSelf: 'stretch', alignItems: 'center', borderBottomWidth: 4, borderBottomColor: '#076457' },
   btnText: { color: '#fff', fontFamily: F.heavy, fontSize: 18 },
-  skip: { fontFamily: F.bold, color: '#6B7280', fontSize: 14 },
+  skip: { fontFamily: F.bold, color: '#587370', fontSize: 14 },
 });

@@ -6,6 +6,13 @@ import activity from './bank/activity';
 import things from './bank/things';
 import verbs from './bank/verbs';
 import describe from './bank/describe';
+import food from './bank/food';
+import travel from './bank/travel';
+import music from './bank/music';
+import sport from './bank/sport';
+import space from './bank/space';
+import sea from './bank/sea';
+import tales from './bank/tales';
 
 const RAW = `
 ACE|Top card in a suit
@@ -295,24 +302,36 @@ WINTER|Coldest season
 WIZARD|Magic user
 `;
 
-export const THEME_NAMES = { nature: 'Nature', home: 'Home', people: 'People', activity: 'Activities', things: 'Everyday Things' } as const;
+export const THEME_NAMES = {
+  nature: 'Nature', home: 'Home', people: 'People', food: 'Food & Drink', travel: 'Travel', music: 'Music',
+  sport: 'Sport', space: 'Space & Science', sea: 'The Sea', tales: 'Fairy Tales',
+} as const;
 export type ThemeKey = keyof typeof THEME_NAMES;
-/** Which themed bank a word came from (words in the general banks have no theme). */
-export const THEME_OF: Record<string, ThemeKey> = {};
+export type Clue = { word: string; clue: string };
 
-/** Every ANSWER|clue line, deduplicated (first clue wins), 3-8 letters so it fits the grids. */
-export const CLUES: { word: string; clue: string }[] = (() => {
+const parse = (block: string): Clue[] => {
   const seen = new Set<string>();
-  const out: { word: string; clue: string }[] = [];
-  const blocks: [string, ThemeKey | null][] = [[RAW, null], [nature, 'nature'], [home, 'home'], [people, 'people'], [activity, 'activity'], [things, 'things'], [verbs, null], [describe, null]];
-  for (const [block, theme] of blocks) {
-    for (const line of block.trim().split('\n')) {
-      const [word, clue] = line.split('|');
-      if (!clue || !/^[A-Z]{3,8}$/.test(word) || seen.has(word)) continue;
-      seen.add(word);
-      if (theme) THEME_OF[word] = theme;
-      out.push({ word, clue: clue.trim() });
-    }
-  }
-  return out;
+  return block.trim().split('\n').flatMap((line) => {
+    const [word, clue] = line.split('|');
+    if (!clue || !/^[A-Z]{3,9}$/.test(word) || seen.has(word)) return [];
+    seen.add(word);
+    return [{ word, clue: clue.trim() }];
+  });
+};
+
+/** One pool per topic. A word may sit in two topics with a clue written for each. */
+export const THEME_CLUES: Record<ThemeKey, Clue[]> = {
+  nature: parse(nature), home: parse(home), people: parse(people), food: parse(food), travel: parse(travel), music: parse(music),
+  sport: parse(sport), space: parse(space), sea: parse(sea), tales: parse(tales),
+};
+
+/** Topics that share a lot of words, so they are never offered side by side as a guess. */
+const CLOSE: [ThemeKey, ThemeKey][] = [['nature', 'sea'], ['nature', 'space'], ['home', 'food'], ['travel', 'sea'], ['people', 'music'], ['people', 'sport'], ['people', 'tales'], ['home', 'music']];
+export const tooClose = (a: ThemeKey, b: ThemeKey) => CLOSE.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+
+/** Every word once (first clue wins), for the mixed levels. */
+export const CLUES: Clue[] = (() => {
+  const seen = new Set<string>();
+  return [RAW, food, travel, music, sport, space, sea, tales, nature, home, people, activity, things, verbs, describe]
+    .flatMap(parse).filter((c) => !seen.has(c.word) && seen.add(c.word));
 })();

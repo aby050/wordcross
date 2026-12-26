@@ -1,5 +1,6 @@
+import { S, sc } from '../scale';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import Icon from '@expo/vector-icons/MaterialCommunityIcons';
+import Icon from '../Icon';
 import { Theme, THEMES } from './themes';
 import { updateGame, useGame } from './store';
 import { F } from '../ui';
@@ -59,7 +60,7 @@ export default function ThemesScreen({ onBack }: { onBack: () => void }) {
   );
 }
 
-const s = StyleSheet.create({
+const s = S.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 10 },
   title: { fontFamily: F.heavy, fontSize: 22, color: '#fff' },
   wrap: { alignItems: 'center', paddingHorizontal: 16, paddingBottom: 40 },
@@ -68,7 +69,7 @@ const s = StyleSheet.create({
   inUse: { position: 'absolute', top: 8, right: 8, flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: '#22C55E', borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
   inUseText: { fontFamily: F.black, fontSize: 11.5, color: '#fff' },
   card: { backgroundColor: '#fff', borderRadius: 20, padding: 6, borderWidth: 3, borderColor: 'transparent',
-    shadowColor: '#10136B', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }, elevation: 4 },
+    shadowColor: '#06302B', shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }, elevation: 4 },
   cardOn: { borderColor: '#FFD94A', transform: [{ translateY: -4 }], shadowOpacity: 0.45 },
   preview: { borderRadius: 15, height: 150, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   nameRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 8 },
