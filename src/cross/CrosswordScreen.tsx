@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import Icon from '../Icon';
-import { S, sc } from '../scale';
+import { K, S, sc } from '../scale';
 import { cellsOf, Dir, Entry, generate, difficulty, KIND_NAMES, kindOf } from './generate';
 import { PICS } from './pics';
 import { placeOf } from './places';
@@ -642,7 +642,7 @@ const s = S.create({
   guessRow: { position: 'absolute', top: 106, left: 0, right: 0, zIndex: 10, flexDirection: 'row', gap: 8, justifyContent: 'center', paddingHorizontal: 12 },
   guessBtn: { backgroundColor: '#fff', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 11, borderBottomWidth: 4, borderBottomColor: '#B9D5CE' },
   guessText: { fontFamily: F.black, fontSize: 15, color: '#10302D' },
-  comboPill: { position: 'absolute', top: 0, zIndex: 5, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#D9381E', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 5 },
+  comboPill: { position: 'absolute', zIndex: 5, ...(K > 1 ? { top: -40, right: 64 } : { top: 0, alignSelf: 'center' }), flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#D9381E', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 5 },
   comboText: { fontFamily: F.heavy, color: '#fff', fontSize: 14 },
   comboTrack: { width: 40, height: 5, borderRadius: 3, backgroundColor: 'rgba(0,0,0,0.25)', overflow: 'hidden' },
   comboFill: { height: 5, backgroundColor: '#FFC93C' },

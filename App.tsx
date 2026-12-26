@@ -11,6 +11,7 @@ import ArrowGame from './src/ArrowGame';
 import WordGame from './src/WordGame';
 import { PUZZLES } from './src/arrowPuzzles';
 import { C, F } from './src/ui';
+import { sc } from './src/scale';
 import { setHaptics, setMuted } from './src/sound';
 import { isUnlocked, useStars } from './src/progress';
 import HomeScreen from './src/cross/HomeScreen';
@@ -72,7 +73,7 @@ export default function App() {
       <StatusBar style={screen.kind === 'play' ? (themeById(game.theme).headerText === '#FFFFFF' ? 'light' : 'dark') : 'light'} />
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]}><Stage backdrop id={screen.kind === 'home' ? `home${stopOf(game.level)}` : screen.kind === 'play' ? `play${screen.level}${game.theme}` : 'plain'}><Backdrop kind={screen.kind} theme={game.theme} level={screen.kind === 'play' ? screen.level : game.level} /></Stage></View>
       {/* The home and play panels are white: carry them down through the home-indicator inset. */}
-      {(screen.kind === 'play' || screen.kind === 'home') && <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 80, backgroundColor: '#fff' }} />}
+      {(screen.kind === 'play' || screen.kind === 'home') && <View pointerEvents="none" style={{ position: 'absolute', bottom: 0, height: 80, width: '100%', maxWidth: screen.kind === 'home' ? sc(560) : undefined, alignSelf: 'center', backgroundColor: '#fff' }} />}
 
       <Stage depth={screen.kind === 'home' ? 0 : screen.kind === 'play' || screen.kind === 'arrow' ? 2 : 1}
         id={`${screen.kind}-${'level' in screen ? screen.level : ''}-${'id' in screen ? screen.id : ''}-${screen.kind === 'play' ? `${!!screen.daily}${replayN}` : ''}`}>

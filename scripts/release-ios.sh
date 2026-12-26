@@ -25,10 +25,11 @@ npm install
 echo "› Generating the native iOS project"
 npx expo prebuild --platform ios --clean
 
-BUILD=$(date +%Y%m%d%H%M)   # always-increasing build number
+BUILD=${BUILD:-$(date +%Y%m%d)1}   # always increasing; at most 9-10 digits, Apple cuts longer ones
 WS=$(ls -d ios/*.xcworkspace | head -1)
 SCHEME=$(basename "$WS" .xcworkspace)
 ARCHIVE=build/WordCross.xcarchive
+rm -rf "$ARCHIVE" build/*.ipa
 mkdir -p build
 
 cat > build/ExportOptions.plist <<PLIST
@@ -45,17 +46,20 @@ PLIST
 
 AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$ASC_KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
 
+# Expo writes a fixed build number into Info.plist, which wins over CURRENT_PROJECT_VERSION.
+/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "ios/$SCHEME/Info.plist"
 echo "› Archiving (build $BUILD)"
 xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -destination 'generic/platform=iOS' \
   -archivePath "$ARCHIVE" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$BUILD" \
-  CODE_SIGN_STYLE=Automatic "${AUTH[@]}" archive | xcpretty 2>/dev/null || true
-[ -d "$ARCHIVE" ] || { echo "Archive failed. Re-run without '| xcpretty' to see the full log."; exit 1; }
+  CODE_SIGN_STYLE=Automatic "${AUTH[@]}" archive > build/archive.log 2>&1 \
+  || { grep -E "error:" build/archive.log | head; echo "Archive failed, see build/archive.log"; exit 1; }
 
 echo "› Exporting the IPA"
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath build -exportOptionsPlist build/ExportOptions.plist "${AUTH[@]}"
 IPA=$(ls build/*.ipa | head -1)
 echo "  $IPA"
 
-echo "› Uploading to App Store Connect"
+echo "› Checking and uploading to App Store Connect"
+xcrun altool --validate-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
 echo "✓ Uploaded. It appears in App Store Connect → TestFlight in about 15 minutes."

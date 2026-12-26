@@ -6,7 +6,7 @@ Copy for Google Play Console and App Store Connect. Developer: **RVA Studio** (r
 
 | Field | Value |
 |---|---|
-| App name | WordCross: Offline Crossword |
+| App name | WordCross: Crossword Puzzles |
 | Android package / iOS bundle ID | `com.abhay.wordcross` |
 | Category | Games → Word (Play) · Games → Word, Puzzle (App Store) |
 | Price | Free, no in-app purchases, no ads |
@@ -16,32 +16,34 @@ Copy for Google Play Console and App Store Connect. Developer: **RVA Studio** (r
 
 ## Short description (Play, max 80 chars)
 
-Offline crossword puzzles: no internet, no ads. 1000+ levels and calming themes.
+Solve crosswords, clear the photo and collect postcards from 45 real places.
 
 ## Subtitle (App Store, max 30 chars)
 
-Offline Crossword, No Ads
+Relaxing Crossword Puzzles
 
 ## Promotional text (App Store, max 170 chars)
 
-Unwind with 1000+ crosswords from easy to hard. Pick a calming theme, keep your daily streak and train your brain one word at a time.
+Crosswords that travel the world. Solve words to clear the photo, collect 45 postcards and keep your daily streak going.
 
 ## Full description
 
-Crossword puzzles that work offline: on a plane, a train or with no signal at all.
+Crosswords that travel the world.
 
-WordCross is a calm, beautiful crossword game for word lovers of every level. Pick a square, read the clue and build the answer from letter tiles, or switch to a full keyboard for a classic challenge.
+Every ten levels of WordCross is a real place. Start with a frosted photo, and each word you solve clears a little more of the view. Finish the place to earn its postcard, a stamp and a chest of coins, then move on to the next stop.
 
-• 1000+ LEVELS: Easy to hard, built from more than 2,000 everyday words and clues.
-• BEAUTIFUL THEMES: Lake at dusk, Nature, Blossom, Ocean, Night, Autumn and Wood, each with gently moving scenery.
-• LETTER TILES OR KEYBOARD: Tap tiles (with a few sneaky decoys) or type every letter yourself.
-• HELPFUL POWER-UPS: Reveal a letter, erase mistakes or jump to another clue.
-• DAILY STREAKS: Free coins every day, a progress calendar and stats for puzzles solved, play time and accuracy.
-• BONUS MODES: Picture-clue arrow puzzles and a word battle against a friendly bot.
-• 100% OFFLINE: Every level, clue and mode works with no internet. No ads, no sign-up.
+• 45 REAL PLACES: Santorini, Kyoto, Lisbon, the Taj Mahal, Machu Picchu and more, each with a postcard to collect.
+• SIX KINDS OF LEVEL: Classic, mystery topic, picture clues, secret word, beat the clock and grand puzzle.
+• LEVELS THAT KEEP COMING: Easy to hard, and they carry on after the last stop.
+• DAILY CHALLENGE: A fresh puzzle every day, with bonus coins and streaks.
+• LETTER TILES OR KEYBOARD: Tap tiles, with a few sneaky decoys, or type every letter yourself.
+• HELP WHEN YOU WANT IT: Reveal a letter, clear mistakes or jump to another clue.
+• THEMES: Change the look to suit your mood.
+• BONUS MODES: Picture arrow puzzles and a word battle against a friendly bot.
+• PLAY OFFLINE: Puzzles work with no internet. No ads and no sign-up.
 • PRIVATE: Your progress stays on your device. We collect no data.
 
-Improve your vocabulary, focus and memory, or simply relax with a puzzle and a cup of tea.
+Take a short trip with a cup of tea, one word at a time.
 
 ## Keywords (App Store, max 100 chars)
 
@@ -71,12 +73,4 @@ crossword,offline,word,puzzle,brain,vocabulary,relax,no wifi,daily,clue,game,let
 
 ## Screenshots to capture
 
-Phone (1080×1920 or larger) and 6.7"/6.5" iPhone:
-
-1. Home screen: "Crossword Puzzle Fun"
-2. Level in the Classic lake theme with letter tiles: "Challenging Crosswords"
-3. Themes grid: "Beautiful Themes"
-4. Statistics calendar: "Boost Your Brain"
-5. Level complete card: "Relax and Enjoy"
-
-No iPad screenshots are needed: iPad support is off for 1.0 (`supportsTablet: false`).
+Made by `node store/pictures.mjs <rawDir>` from real captures: `store/iphone` (1320×2868), `store/ipad` (2064×2752), `store/android` (1080×2160) and `store/play/feature-graphic.png`.
