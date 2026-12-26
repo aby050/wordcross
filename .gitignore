@@ -1,8 +1,8 @@
 .expo/
-android/
+/android/
 build/
 dist/
-ios/
+/ios/
 keys/
 node_modules/
 .DS_Store
