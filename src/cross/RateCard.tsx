@@ -1,4 +1,4 @@
-// Our own rating card, for Android. iOS only allows Apple's sheet (App Store 5.6.1), so it never shows there.
+// Our own rating card, on both phones. When it opens is decided in reviewPrompt.ts.
 // The stars are decoration: whoever taps goes to the store, nobody is sorted by how they feel.
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -23,7 +23,7 @@ export function RateCard() {
         <Text style={s.title}>Rate WordCross</Text>
         <Text style={s.body}>Ratings help other puzzle fans find the game. It takes a few seconds.</Text>
         <Squish style={s.go} onPress={() => { close(); openStorePage(); }} accessibilityRole="button">
-          <Text style={s.goText}>Rate on Google Play</Text>
+          <Text style={s.goText}>Rate on {Platform.OS === 'ios' ? 'the App Store' : 'Google Play'}</Text>
           <Shimmer width={320} />
         </Squish>
         <Pressable onPress={close} hitSlop={8} style={s.later} accessibilityRole="button"><Text style={s.laterText}>Later</Text></Pressable>

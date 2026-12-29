@@ -1,23 +1,18 @@
-// Store ratings move ranking more than anything else we control, so keep asking, the
-// same way for new, daily and old users: at a good moment, from the 2nd day on, until they
-// tap Rate in the app (Abhay, 2026-12-24 and 26). iOS: Apple's own sheet, every 30 days,
-// because 5.6.1 bans home-made prompts and Apple shows the sheet 3 times a year at most.
-// Android: our own card (RateCard), every 3 days. The stores
-// never tell us whether someone rated in the system sheet, so that tap is all we can know.
-// The system sheet is shown on its own, with no "do you like the app?" question in
-// front of it (App Store 5.6.1 and Google Play both forbid filtering who gets asked).
-// Apple and Google also cap how often the sheet really appears.
+// Ratings move store rank more than anything else we control, so ask by use, not by the calendar
+// (Abhay, 2026-12-29): our own popup on both phones, first at the 2nd good moment, then at most once every
+// 3 days, until they tap Rate. The button opens the store's review page, which always works; the stores' own
+// sheet shows about three times a year and never says whether it did.
+// Everyone gets the same button: never ask "do you like it?" first or sort people by their answer.
+// Apple's 5.6.1 prefers its own sheet, so if App Review objects, bring StoreReview.requestReview() back on iOS.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
-import * as StoreReview from 'expo-store-review';
 import { AppState, Linking, Platform } from 'react-native';
 
 const KEY = 'rva.reviewPrompt';
 const DAY = 864e5;
-const MIN_DAYS = 2;
 const MIN_MOMENTS = 2;
-const GAP_DAYS = Platform.OS === 'ios' ? 30 : 3;
+const GAP_DAYS = 3;
 
 let showCard: (() => void) | null = null;
 /** RateCard registers itself here. */
@@ -28,7 +23,7 @@ export function onRateCard(show: () => void) {
 
 // They can leave the app in the moment before it shows. A sheet asked for then is never seen, so wait until they are back.
 function whenInFront(): void {
-  const ask = () => { if (Platform.OS !== 'ios') return showCard?.(); StoreReview.requestReview().catch(() => {}); };
+  const ask = () => showCard?.();
   if (AppState.currentState === 'active') return ask();
   const sub = AppState.addEventListener('change', (st) => {
     if (st !== 'active') return;
@@ -43,13 +38,13 @@ export async function goodMoment(delayMs = 1500) {
     const now = Date.now();
     const s = JSON.parse((await AsyncStorage.getItem(KEY)) || 'null') || { since: now, moments: 0, askedAt: 0 };
     s.moments += 1;
-    const due = !s.rated && now - s.since >= MIN_DAYS * DAY && s.moments >= MIN_MOMENTS && now - s.askedAt >= GAP_DAYS * DAY;
-    const ask = due && (Platform.OS !== 'ios' || (await StoreReview.hasAction()));
-    if (ask) s.askedAt = now; // stamped first, so a failed sheet never turns into a loop
+    const due = !s.rated && s.moments >= MIN_MOMENTS && now - s.askedAt >= GAP_DAYS * DAY;
+    const ask = due && !!showCard;
+    if (ask) s.askedAt = now;
     await AsyncStorage.setItem(KEY, JSON.stringify(s));
     if (ask) setTimeout(whenInFront, delayMs);
   } catch {
-    // No store on this device, or storage failed: never block the app over a rating.
+    // Storage failed: never block the app over a rating.
   }
 }
 
@@ -72,7 +67,7 @@ export async function noteRated() {
     const s = JSON.parse((await AsyncStorage.getItem(KEY)) || 'null') || { since: Date.now(), moments: 0, askedAt: 0 };
     await AsyncStorage.setItem(KEY, JSON.stringify({ ...s, rated: true }));
   } catch {
-    // Asked again another month, nothing worse.
+    // Asked again in a few days, nothing worse.
   }
 }
 
